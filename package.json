@@ -1,0 +1,2 @@
+{"name":"campushub","private":true,"workspaces":["web","api","shared"],
+"scripts":{"dev:web":"npm run dev -w web","dev:api":"npm run dev -w api","build":"npm run build -w web","start":"npm start -w api"}}

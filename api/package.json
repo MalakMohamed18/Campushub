@@ -1,0 +1,2 @@
+{"name":"@campushub/api","version":"1.0.0","type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js"},
+"dependencies":{"@campushub/shared":"*","express":"^4.19.2","cors":"^2.8.5","helmet":"^7.1.0","express-rate-limit":"^7.4.0","firebase-admin":"^12.6.0"}}
