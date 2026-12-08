@@ -48,6 +48,20 @@ export default function Nav() {
           </NavLink>
         ))}
 
+        {/* My requests and the seller dashboard on desktop too; the mobile menu has its own copies below. */}
+        {user && (
+          <NavLink to="/requests" onClick={() => setOpen(false)}
+            className={({ isActive }) => `desktop-only${isActive ? ' on' : ''}`}>
+            {t('nav.requests')}
+          </NavLink>
+        )}
+        {user && isAdminEmail(user.email) && (
+          <NavLink to="/dashboard" onClick={() => setOpen(false)}
+            className={({ isActive }) => `desktop-only${isActive ? ' on' : ''}`}>
+            {t('nav.dashboard')}
+          </NavLink>
+        )}
+
         {user && (
           <div className="mobile-only who-mobile">
             <b dir="auto">{user.name || t('nav.account')}</b>

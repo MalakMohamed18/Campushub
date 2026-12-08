@@ -52,6 +52,7 @@ export const DICT = {
     post: {
       title: 'Sell a skill', lead: 'Got something other students need? Post it in the building where they will look for it.',
       fieldTitle: 'What are you offering?', fieldTitlePh: 'e.g. Calculus II tutoring, 1:1',
+      service: 'Which service is this offer for?', pickService: 'Pick the service you are selling', serviceHint: 'Requests for that service land in your dashboard.',
       zone: 'Which zone?', pickZone: 'Pick a building', price: 'Price in EGP',
       priceHint: 'Leave the unit in the description, e.g. per hour.', when: 'When can you work?',
       desc: 'Description', descHint: '15 characters or more. Be specific about what the buyer gets.',
@@ -252,6 +253,7 @@ export const DICT = {
     post: {
       title: 'اعرض مهارتك', lead: 'عندك حاجة الطلبة محتاجينها؟ اعرضها في المبنى اللي هيدوروا فيه.',
       fieldTitle: 'بتقدمي إيه؟', fieldTitlePh: 'مثلاً: شرح كالكولاس ٢، فردي',
+      service: 'العرض ده على أنهي خدمة؟', pickService: 'اختاري الخدمة اللي بتقدميها', serviceHint: 'طلبات الخدمة دي هي اللي هتوصلك في اللوحة.',
       zone: 'أنهي منطقة؟', pickZone: 'اختاري مبنى', price: 'السعر بالجنيه',
       priceHint: 'اكتبي الوحدة في الوصف، مثلاً في الساعة.', when: 'بتشتغلي امتى؟',
       desc: 'الوصف', descHint: '١٥ حرف على الأقل. اشرحي المشتري هياخد إيه بالظبط.',

@@ -4,8 +4,29 @@
 //
 // Set FIREBASE_SERVICE_ACCOUNT (path to the JSON file). Without it the API runs
 // in demo mode: a demo token is accepted and data is saved to api/data.json.
+//
+// The .env in the project root is read here, on the first line of code, because
+// this module is the first thing that runs, so nothing has read process.env yet.
+// A key that is already set in the terminal wins, so the shell can still override
+// the file. A missing .env is not an error: the API just runs in demo mode.
 import fs from 'node:fs';
 import admin from 'firebase-admin';
+
+try {
+  // fs accepts a file URL, so this path works the same on Windows and on Mac.
+  const envFile = new URL('../../.env', import.meta.url);
+  for (const line of fs.readFileSync(envFile, 'utf8').split('\n')) {
+    const text = line.trim();
+    if (!text || text.startsWith('#')) continue;
+    const eq = text.indexOf('=');
+    if (eq < 1) continue;
+    const key = text.slice(0, eq).trim();
+    const value = text.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+    if (!(key in process.env)) process.env[key] = value;
+  }
+} catch {
+  // no .env file: keep going with whatever the terminal gave us
+}
 
 const keyPath = process.env.FIREBASE_SERVICE_ACCOUNT;
 const live = Boolean(keyPath && fs.existsSync(keyPath));

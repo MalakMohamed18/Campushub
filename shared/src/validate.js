@@ -15,6 +15,7 @@ export function validateRequest(b = {}) {
 export function validateOffer(b = {}) {
   const e = {};
   if (!b.title || b.title.trim().length < 5) e.title = 'errors.titleShort';
+  if (!b.serviceId) e.serviceId = 'errors.service';
   if (!b.zone) e.zone = 'errors.zone';
   if (!(Number(b.price) > 0)) e.price = 'errors.price';
   if (!b.description || b.description.trim().length < 15) e.description = 'errors.descShort';

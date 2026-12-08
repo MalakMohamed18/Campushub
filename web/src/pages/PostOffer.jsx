@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ZONES, validateOffer } from '@campushub/shared';
+import { SERVICES, ZONES, validateOffer } from '@campushub/shared';
 import { api } from '../lib/api.js';
 import Field from '../components/Field.jsx';
 import { useLang } from '../i18n.jsx';
 
 export default function PostOffer() {
   const { t, tx } = useLang();
-  const [form, setForm] = useState({ title: '', zone: '', price: '', description: '', when: 'anytime' });
+  const [form, setForm] = useState({ title: '', serviceId: '', zone: '', price: '', description: '', when: 'anytime' });
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState('');
@@ -47,6 +47,12 @@ export default function PostOffer() {
       <form className="form" onSubmit={submit} noValidate>
         <Field label={t('post.fieldTitle')} id="title" error={errors.title}>
           <input id="title" value={form.title} onChange={set('title')} placeholder={t('post.fieldTitlePh')} />
+        </Field>
+        <Field label={t('post.service')} id="serviceId" error={errors.serviceId} hint={t('post.serviceHint')}>
+          <select id="serviceId" value={form.serviceId} onChange={set('serviceId')}>
+            <option value="">{t('post.pickService')}</option>
+            {SERVICES.map((s) => <option key={s.id} value={s.id}>{tx(s.title)}</option>)}
+          </select>
         </Field>
         <Field label={t('post.zone')} id="zone" error={errors.zone}>
           <select id="zone" value={form.zone} onChange={set('zone')}>
